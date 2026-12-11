@@ -1,5 +1,5 @@
 ---
-title: "AI in Research: Bias, Data Security, Cognitive Effects and Sustainability"
+title: "Responsible AI in Research"
 teaching: 45 # teaching time in minutes
 exercises: 0 # exercise time in minutes
 ---

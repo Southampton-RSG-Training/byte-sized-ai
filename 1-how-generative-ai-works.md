@@ -24,6 +24,8 @@ exercises: 0 # exercise time in minutes
  
  
  
+ 
+ 
 ::::::::::::::::::::::::::::::::::::: keypoints 
  
 - AI is the broad field of systems that perform tasks associated with human intelligence. Machine learning is the subset that learns patterns from data, deep learning is machine learning using multi-layered neural networks, and LLMs are deep learning models trained on large amounts of text.
