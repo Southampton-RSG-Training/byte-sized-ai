@@ -387,7 +387,7 @@
         
 <section id="aio-1-how-generative-ai-works"><p>Content from <a href="1-how-generative-ai-works.html">How Generative AI Works</a></p>
 <hr>
-<p>Last updated on 2026-12-11 |
+<p>Last updated on 2026-12-14 |
 
         <a href="https://github.com/Southampton-RSG-Training/byte-sized-ai/edit/main/episodes/1-how-generative-ai-works.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -401,9 +401,9 @@
 <div class="inner">
 <h3 class="card-title">Questions</h3>
 <ul>
-<li>How do AI, machine learning, deep learning and LLMs relate to each
-other?</li>
-<li>How is a large language model trained?</li>
+<li>How do AI, machine learning, deep learning, generative AI and LLMs
+relate to each other?</li>
+<li>What is a large language model and how is it trained?</li>
 <li>What happens between submitting a prompt and receiving a reply?</li>
 <li>What components make up popular AI systems such as chatbots and
 agents?</li>
@@ -416,12 +416,12 @@ agents?</li>
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
 <ul>
-<li>Describe how AI, machine learning, deep learning, and LLMs relate to
-each other</li>
+<li>Describe how AI, machine learning, deep learning, generative AI and
+LLMs relate to each other</li>
 <li>Explain the stages by which an LLM is trained</li>
-<li>Describe what happens between submitting a prompt to a LLM and
+<li>Describe what happens between submitting a prompt to an LLM and
 receiving a reply</li>
-<li>Describe the main components of popular AI systems i.e. LLM, web
+<li>Describe the main components of popular AI systems e.g. LLM, web
 search, agent</li>
 </ul>
 </div>
@@ -429,6 +429,437 @@ search, agent</li>
 </div>
 </div>
 </div>
+<section><h2 class="section-heading" id="why-is-ai-so-good-at-one-task-and-so-unreliable-at-another">Why is AI so good at one task and so unreliable at another?<a class="anchor" aria-label="anchor" href="#why-is-ai-so-good-at-one-task-and-so-unreliable-at-another"></a>
+</h2>
+<hr class="half-width">
+<p>Sally is a Biology PhD student. While writing up a paper, she pastes
+a rough paragraph into a chatbot and asks it to make it clearer. In
+seconds, she has clean, readable prose. Pleased, she asks for a
+reference to support her main point. The AI replies with plausible
+authors, a real journal and a sensible year. However, she searches for
+the paper, and it does not exist.</p>
+<figure><img src="fig/1-how-generative-ai-works/sally.jpg" style="width:30.0%" alt="A woman in a white coat looking into a microscope" class="figure mx-auto d-block"><div class="figcaption">Photo by Chidera Faustina Okeke on
+Unsplash</div>
+</figure><p>Why is the same system so good at one task and so unreliable at the
+other? To answer that, we need to look at what kind of system it is, how
+it learned, and what happens when you send it a request. We’ll work
+through each of those in the session today. But first let’s start with a
+brief overview of what AI is.</p>
+</section><section><h2 class="section-heading" id="defining-ai">Defining AI<a class="anchor" aria-label="anchor" href="#defining-ai"></a>
+</h2>
+<hr class="half-width">
+<p>Artificial Intelligence, or AI, is a broad term. A useful working
+definition is:</p>
+<p><strong>AI refers to computer systems that perform tasks which would
+typically require human intelligence.</strong></p>
+<p>These tasks might include recognising images, understanding language,
+making recommendations, detecting patterns in data, or playing strategic
+games.</p>
+<p>AI is not a single technique or tool. It is an umbrella term covering
+a wide range of approaches developed over several decades.</p>
+<div class="section level3">
+<h3 id="a-brief-history-of-ai">A Brief History of AI<a class="anchor" aria-label="anchor" href="#a-brief-history-of-ai"></a>
+</h3>
+<p><strong>Rule-based systems (1950s–1980s)</strong> Early AI systems
+relied on explicit rules written by humans. For example, a medical
+expert system might contain hundreds of “if–then” statements created by
+specialists, designed to lead to a diagnosis. These systems could
+perform well in narrow domains but were inflexible and difficult to
+scale. For example, a chatbot called ELIZA was developed in 1966, it
+answered questions only according to explicitly defined rules.</p>
+<p><strong>Statistical approaches (1980s–2000s)</strong> Researchers
+began using probability and statistics to handle uncertainty and
+variability in real-world data. Instead of hard-coded rules, systems
+estimated likelihoods and made predictions based on data.</p>
+<p><strong>Modern machine learning (2000s–present)</strong> With
+increased data and computing power, systems began to “learn” patterns
+directly from large datasets. Rather than being told exactly what to do,
+they infer patterns from examples.</p>
+<figure><img src="fig/1-how-generative-ai-works/ELIZA_conversation.png" style="width:50.0%" alt="A conversation with the chatbot ELIZA" class="figure mx-auto d-block"><div class="figcaption">Public domain, via Wikimedia Commons</div>
+</figure>
+</div>
+</section><section><h2 class="section-heading" id="how-do-ai-machine-learning-deep-learning-generative-ai-and-llms-relate-to-each-other">How do AI, machine learning, deep learning, generative AI and LLMs
+relate to each other?<a class="anchor" aria-label="anchor" href="#how-do-ai-machine-learning-deep-learning-generative-ai-and-llms-relate-to-each-other"></a>
+</h2>
+<hr class="half-width">
+<p>AI can be visualised as a set of nested fields. Each inner layer
+represents a more specific set of techniques within the broader
+area.</p>
+<pre><code>┌─────────────────────────────────────────┐
+│  Artificial Intelligence                │
+│  ┌───────────────────────────────────┐  │
+│  │  Machine Learning                 │  │
+│  │  ┌─────────────────────────────┐  │  │
+│  │  │  Deep Learning              │  │  │
+│  │  │  ┌───────────────────────┐  │  │  │
+│  │  │  │  LLMs (e.g. GPT, etc) │  │  │  │
+│  │  │  └───────────────────────┘  │  │  │
+│  │  └─────────────────────────────┘  │  │
+│  └───────────────────────────────────┘  │
+└─────────────────────────────────────────┘</code></pre>
+<p>We can interpret this diagram from the outside in:</p>
+<ul>
+<li>
+<strong>Artificial Intelligence</strong> is the broadest category.
+It includes any computational method aimed at performing tasks
+associated with intelligence.</li>
+<li>
+<strong>Machine Learning</strong> is a subset of AI focused on
+systems that learn patterns from data rather than relying purely on
+hand-written rules.</li>
+<li>
+<strong>Deep Learning</strong> is a subset of machine learning that
+uses multi-layered neural networks to model complex patterns.</li>
+<li>
+<strong>Large Language Models (LLMs)</strong> are a specific
+application of deep learning, trained on vast amounts of text data to
+generate and understand language.</li>
+</ul>
+<p><strong>Generative AI</strong> is a term used to refer to products
+such as ChatGPT, Microsoft Copilot and Claude. These products use LLMs
+but also have additional functionality which we will look at later on in
+the session.</p>
+<p>In this session, we will move from the outer layer towards the inner
+layers, building conceptual understanding at each step.</p>
+<div class="section level3">
+<h3 id="why-ai-now">Why AI now?<a class="anchor" aria-label="anchor" href="#why-ai-now"></a>
+</h3>
+<p>AI research has existed for decades, so why has it become so
+prominent recently?</p>
+<p>Three enabling factors have converged:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Data availability</strong>: The growth of the internet,
+digital services, sensors, and large-scale data collection has created
+vast datasets for training models.</p></li>
+<li><p><strong>Computing power</strong>: Graphics Processing Units
+(GPUs), originally developed for rendering images in gaming, turned out
+to be highly effective for the kinds of parallel computations used in
+deep learning.</p></li>
+<li><p><strong>Algorithmic advances</strong>: New training methods and
+model architectures have significantly improved performance,
+particularly in areas such as image recognition and natural language
+processing. For example, the transformer architecture underpins most
+large language models and is the ‘T’ in ChatGPT.</p></li>
+</ol>
+<p>The current wave of AI is therefore not the result of a single
+breakthrough, but the interaction between data, hardware, and improved
+methods.</p>
+</div>
+</section><section><h2 class="section-heading" id="what-is-a-large-language-model-and-how-is-it-trained">What is a large language model and how is it trained?<a class="anchor" aria-label="anchor" href="#what-is-a-large-language-model-and-how-is-it-trained"></a>
+</h2>
+<hr class="half-width">
+<p>Large language models (LLMs) underpin most generative AI tools
+including ChatGPT, Microsoft Copilot and Claude.</p>
+<p>An LLM is a type of deep learning model trained on vast quantities of
+text, with the goal of learning how language works so that it can
+generate and respond to text in a coherent, useful way.</p>
+<p>The word <strong>“large”</strong> refers to two things at once:</p>
+<ul>
+<li>
+<strong>The training data:</strong> modern LLMs are trained on
+trillions of words drawn from books, websites, academic papers, code
+repositories, and more.</li>
+<li>
+<strong>The number of parameters:</strong> parameters are the
+adjustable weights inside the network that are learned during training.
+Leading models are thought to have hundreds of billions of these values
+or more, although many providers do not publish the figure.</li>
+</ul>
+<p>Despite their apparent sophistication, LLMs are trained on a
+surprisingly simple objective: <strong>given a sequence of words,
+predict what word is most likely to come next</strong>.</p>
+<p>Consider the sentence:</p>
+<p><em>The researcher submitted her manuscript to the…</em></p>
+<p>A well-trained model should assign a high probability to words like
+<em>journal</em> or <em>publisher</em>, and a low probability to words
+like <em>submarine</em> or <em>Tuesday</em>. By doing this billions of
+times across an enormous training corpus, the model is forced to learn
+grammar, facts, writing conventions, and even something resembling
+reasoning because all of these are encoded in the statistical patterns
+of language.</p>
+<p>In practice, models work with <em>tokens</em>, which are pieces of
+words, not whole words. We use words here for simplicity and return to
+tokens below.</p>
+</section><section><h2 class="section-heading" id="how-llms-are-trained-pre-training-and-fine-tuning">How LLMs are trained: pre-training and fine-tuning<a class="anchor" aria-label="anchor" href="#how-llms-are-trained-pre-training-and-fine-tuning"></a>
+</h2>
+<hr class="half-width">
+<div class="section level3">
+<h3 id="stage-1-pre-training">Stage 1: Pre-training<a class="anchor" aria-label="anchor" href="#stage-1-pre-training"></a>
+</h3>
+<p>In the pre-training stage, the model is trained from scratch on an
+enormous, general-purpose body of text. The training objective is to
+predict the next word. The model adjusts its billions of parameters
+until it becomes very good at predicting text across a huge range of
+topics and styles.</p>
+<p>Pre-training is extremely resource-intensive. Training a leading LLM
+can:</p>
+<ul>
+<li>Require thousands of specialised computer chips running in parallel
+for weeks or months.</li>
+<li>Cost millions of pounds, and for the largest models hundreds of
+millions, in hardware time and electricity.</li>
+<li>Produce a significant carbon footprint.</li>
+</ul>
+<p>This cost means that pre-trained models are rarely trained from
+scratch by individual researchers or institutions. Some organisations
+release <strong>pre-trained base models</strong> that others can build
+on. Many leading commercial providers do not, and offer only their
+finished, fine-tuned models.</p>
+</div>
+<div class="section level3">
+<h3 id="stage-2-fine-tuning">Stage 2: Fine-tuning<a class="anchor" aria-label="anchor" href="#stage-2-fine-tuning"></a>
+</h3>
+<p>Once a base model exists, it can be <strong>fine-tuned</strong>. This
+means it is trained further on a smaller, more targeted dataset to
+change how it behaves. It helps to separate two kinds of
+fine-tuning.</p>
+<p><strong>Turning a base model into a chat assistant.</strong> The
+provider does this before you ever use the tool. The model is trained on
+examples of good responses, and then on human feedback to make it more
+helpful, harmless and honest in conversation. Typically, human raters
+compare different responses to the same prompt and say which is better,
+and the model is trained to produce more of what they prefer. This is
+called <strong>Reinforcement Learning from Human Feedback
+(RLHF)</strong>. It is largely responsible for the conversational,
+‘helpful assistant’ style of tools like ChatGPT.</p>
+<p><strong>Specialising a model for a field or task.</strong> A
+provider, company or research group can later fine-tune a model further,
+for example:</p>
+<ul>
+<li>on medical literature to improve its performance on clinical
+questions.</li>
+<li>on legal documents to better support contract analysis.</li>
+</ul>
+</div>
+</section><section><h2 class="section-heading" id="what-happens-between-submitting-a-prompt-and-receiving-a-reply">What happens between submitting a prompt and receiving a reply?<a class="anchor" aria-label="anchor" href="#what-happens-between-submitting-a-prompt-and-receiving-a-reply"></a>
+</h2>
+<hr class="half-width">
+<p>You’ve typed your prompt and pressed Enter. Here’s what happens
+next:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Your prompt is assembled.</strong> The chat product usually
+adds its own hidden instructions, such as how to behave and what tone to
+use, together with the earlier messages in the conversation, before
+anything reaches the model.</li>
+<li>
+<strong>The text is split into tokens.</strong> A token is a piece
+of text: sometimes a whole short word, sometimes part of a longer one. A
+tokeniser might split <em>The dataset was cleaned.</em> into pieces such
+as <em>The</em>, <em>data</em>, <em>set</em>, <em>was</em>,
+<em>clean</em> and <em>ed</em>. Each token is then converted into a list
+of numbers. Tokens are chosen from statistical patterns in the training
+text and not from grammatical rules, so they do not always match the way
+a person would divide a word.</li>
+<li>
+<strong>The tokens are processed within the context window.</strong>
+The context window is the maximum amount of text, measured in tokens,
+that the model can consider at one time. It has to hold the hidden
+instructions, the conversation so far, anything you have pasted or
+uploaded, and the reply itself. Inside the window, the transformer uses
+a mechanism called <strong>attention</strong> to work out which tokens
+are relevant to which others. In <em>She sat on the river bank</em>,
+attention connects <em>bank</em> with <em>river</em>. In <em>She went to
+the bank to open an account</em>, it connects <em>bank</em> with
+<em>account</em>. In <em>The cat ate the mouse because it was
+hungry</em>, it helps link <em>it</em> to the cat and not the
+mouse.</li>
+<li>
+<strong>The model calculates probabilities for the next
+token.</strong> For every token it knows, the model gives a probability
+that it comes next. After <em>The researcher submitted her manuscript to
+the</em>, a token such as <em>journal</em> receives a high probability
+and a token such as <em>submarine</em> a very low one.</li>
+<li>
+<strong>One token is chosen.</strong> The model does not always pick
+the single most likely token. It samples from the probabilities, so
+likelier tokens are chosen more often but not every time. A setting
+often called <strong>temperature</strong> controls how adventurous the
+choice is. A low temperature gives more predictable text and a high
+temperature gives more varied text.</li>
+<li>
+<strong>The token is added and the process repeats.</strong> The
+chosen token is added to the text, and steps 3 to 5 run again to choose
+the next one. This continues until the model produces a token that means
+“stop” or reaches a length limit. The tokens are then converted back
+into text and shown to you. The reply appears gradually on screen
+because it really is generated one token at a time.</li>
+</ol>
+<div class="section level3">
+<h3 id="thinking-or-reasoning-modes">‘Thinking’ or reasoning modes<a class="anchor" aria-label="anchor" href="#thinking-or-reasoning-modes"></a>
+</h3>
+<p>Many tools offer a ‘thinking’ or ‘reasoning’ mode. The model first
+generates intermediate text, such as a plan, working steps or a check of
+its draft, and then writes the final reply. It uses the same
+token-by-token process for both. This often helps with multi-step
+problems, but takes longer and does not guarantee a correct answer. The
+intermediate text may be hidden or summarised, and it is not necessarily
+a faithful account of how the model reached its answer.</p>
+</div>
+<div class="section level3">
+<h3 id="implications-of-this-process">Implications of this process<a class="anchor" aria-label="anchor" href="#implications-of-this-process"></a>
+</h3>
+<ul>
+<li>
+<strong>The same prompt can produce different replies.</strong>
+Because of the random choice in step 5, an answer is not retrieved in
+the same form each time. If you ask the same question twice, you may get
+two different answers.</li>
+<li>
+<strong>The model has a knowledge cutoff.</strong> Its training data
+stops at a certain date. Unless the product adds a search step (see the
+next section), the model knows nothing that happened after that date,
+and it will not necessarily tell you so.</li>
+<li>
+<strong>The model can hallucinate.</strong> It generates text that
+is likely to follow the prompt, not text that has been checked against
+the world. It can write a convincing reference with plausible authors, a
+real journal name and a sensible year, for a paper that does not exist.
+A chatbot with no internet access, asked to summarise a web address that
+does not exist, can still produce a confident summary of the page.</li>
+<li>
+<strong>This explains the two sides we started with.</strong> To
+rewrite your paragraph, the model works from text in front of it and
+draws on the many patterns of clear writing it learned in training. A
+reference has to be exactly right, and a plain LLM produces it from
+those same learned patterns, without looking anything up. A believable
+reference and a real one can be equally likely text. The rewrite still
+needs checking, because it can subtly change your meaning.</li>
+<li>
+<strong>The context window is finite.</strong> In a long
+conversation, or with a very long document, some earlier material may be
+cut or used less well. A model can appear to forget an instruction you
+gave at the start.</li>
+<li>
+<strong>Fluent is not the same as correct.</strong> The model has no
+way of checking its own statements. A well-written answer is not
+evidence that the answer is right, so claims, figures and references
+need checking against a reliable source.</li>
+</ul>
+</div>
+</section><section><h2 class="section-heading" id="what-components-make-up-popular-ai-systems-such-as-chatbots-and-agents">What components make up popular AI systems such as chatbots and
+agents?<a class="anchor" aria-label="anchor" href="#what-components-make-up-popular-ai-systems-such-as-chatbots-and-agents"></a>
+</h2>
+<hr class="half-width">
+<p>A product such as ChatGPT, Claude, Gemini or Microsoft Copilot is
+more than a language model. The LLM is the engine, and the product adds
+other parts around it that change what it can do and how it can go
+wrong.</p>
+<pre><code> You  --&gt;  [ Product: hidden instructions + conversation history ]
+                              |
+                           [ LLM ]  &lt;--&gt;  [ Tools: web search, code, files ]
+                              |
+                            Reply</code></pre>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Component</th>
+<th>What it does</th>
+<th>What can go wrong</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>LLM</td>
+<td>Generates text one token at a time from the prompt it receives.</td>
+<td>Hallucination, a knowledge cutoff, and answers that vary from run to
+run.</td>
+</tr>
+<tr>
+<td>Hidden instructions and conversation history</td>
+<td>Set the behaviour and tone of the product and carry the earlier
+messages forward.</td>
+<td>You cannot see the hidden instructions, and they shape the answers.
+A long history can fill the context window.</td>
+</tr>
+<tr>
+<td>Web search</td>
+<td>Finds current pages and gives their text to the LLM to use in its
+answer.</td>
+<td>Poor or wrong sources, and the LLM misreporting what a source
+says.</td>
+</tr>
+<tr>
+<td>Code and file tools</td>
+<td>Run code, read uploaded files, do calculations or create
+images.</td>
+<td>The wrong tool is chosen, or its result is misread.</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Puts the LLM in a loop so that it chooses its own steps and tools
+towards a goal.</td>
+<td>Takes unwanted actions, such as deleting files or sending messages.
+Errors build up over many steps.</td>
+</tr>
+</tbody>
+</table>
+<div class="section level3">
+<h3 id="web-search">Web search<a class="anchor" aria-label="anchor" href="#web-search"></a>
+</h3>
+<p>A plain LLM answers from its training data. When a product adds web
+search, the process changes. The product (or the model) decides that a
+search is needed and sends a query to a search engine. The text of the
+top results is placed in the context window, and the LLM writes an
+answer based on what it has just been given, often with links to the
+sources.</p>
+<p>This helps with recent events and with questions that need up-to-date
+facts, because the model is no longer limited by its knowledge cutoff.
+It also adds new potential problems. The answer can only be as good as
+the pages that were found. The LLM can still summarise a page
+inaccurately or combine information from different sources into an
+incorrect statement. So if you ask for a reference, search makes a real
+one much more likely, but you still need to open it and check that it
+says what the reply claims.</p>
+</div>
+<div class="section level3">
+<h3 id="tools-for-code-files-and-calculations">Tools for code, files and calculations<a class="anchor" aria-label="anchor" href="#tools-for-code-files-and-calculations"></a>
+</h3>
+<p>Many AI products can also run code, read files you upload, make
+calculations and generate images. For these tasks the LLM does not work
+alone. For example, it can write a short piece of code, a separate tool
+runs the code, and the LLM then reports the result.</p>
+</div>
+<div class="section level3">
+<h3 id="agents">Agents<a class="anchor" aria-label="anchor" href="#agents"></a>
+</h3>
+<p>An <strong>agent</strong> is an LLM in a loop. An agent is given a
+goal and uses an LLM to interact with whichever tools are needed for the
+task. Whereas a chatbot will respond to some input and then wait for
+another prompt, an AI agent will continue generating text and
+interacting with tools until the goal is met or it hits a token limit.
+The same product can act as a chatbot for one request and as an agent
+for another. Agents are covered in detail in webinar 6. For now it is
+enough to know that an agent is made from the same parts as a chatbot,
+with more autonomy and less human checking between steps.</p>
+<p>The most important difference for you is that an agent can act, not
+just reply. Depending on the access you give it, it might edit or delete
+files, run code, submit a form or send an email. A wrong answer can be
+read and rejected, but a wrong action may already have happened and be
+hard to undo. Give an agent only the access it needs, keep copies of
+important files, and ask it to check with you before anything
+irreversible.</p>
+</div>
+<div class="section level3">
+<h3 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
+</h3>
+<p>Different questions use different combinations of these parts.</p>
+<ul>
+<li>
+<em>Explain what a p-value is.</em> The LLM alone is enough, because
+the answer comes from patterns in its training data.</li>
+<li>
+<em>What were the main findings of the paper published in your field
+last week?</em> This needs web search, because the paper is more recent
+than the training data. Read the paper itself to check the answer.</li>
+<li>
+<em>Here is my spreadsheet. Clean the dates, run a regression and
+tell me what you find.</em> This needs an LLM, a code execution tool and
+a tool that can access your spreadsheet.</li>
+</ul>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -440,21 +871,30 @@ search, agent</li>
 <li>AI is the broad field of systems that perform tasks associated with
 human intelligence. Machine learning is the subset that learns patterns
 from data, deep learning is machine learning using multi-layered neural
-networks, and LLMs are deep learning models trained on large amounts of
-text.</li>
-<li>An LLM is trained in stages, from collecting data and pre-training
-on next-word prediction through fine-tuning, alignment and
-evaluation.</li>
+networks, generative AI creates new content, and LLMs are generative AI
+models trained on large amounts of text.</li>
+<li>An LLM is trained in two main stages: pre-training on vast amounts
+of text to predict the next token, then fine-tuning on smaller datasets,
+including reinforcement learning from human feedback to make it more
+helpful.</li>
 <li>A prompt is split into tokens and processed within the model’s
-context window. The reply is then generated one token at a time from
-probabilities, so the same prompt can produce different replies.</li>
-<li>A popular AI system is more than an LLM. It can combine the model
-with components such as web search, which supplies current information,
-and agents, which carry out multi-step tasks using tools.</li>
+context window. The reply is generated one token at a time from
+probabilities, so the same prompt can produce different replies, and
+fluent text can still be wrong.</li>
+<li>A popular AI system is more than an LLM. It adds hidden instructions
+and conversation history, web search for current information, tools for
+code and files, and agents, which use these in a loop to carry out
+multi-step tasks.</li>
 </ul>
 </div>
 </div>
-</div></section><section id="aio-2-ai-in-research"><p>Content from <a href="2-ai-in-research.html">Responsible AI in Research</a></p>
+</div>
+<!--
+Place links that you need to refer to multiple times across pages here. Delete
+any links that you are not going to use.
+ -->
+</div>
+</section></section><section id="aio-2-ai-in-research"><p>Content from <a href="2-ai-in-research.html">Responsible AI in Research</a></p>
 <hr>
 <p>Last updated on 2026-12-11 |
 
@@ -886,8 +1326,8 @@ checkpoints and tests before anything is built.</li>
   "url": "https://Southampton-RSG-Training.github.io/byte-sized-ai/aio.html",
   "identifier": "https://Southampton-RSG-Training.github.io/byte-sized-ai/aio.html",
   "dateCreated": "2026-12-11",
-  "dateModified": "2026-12-11",
-  "datePublished": "2026-12-11"
+  "dateModified": "2026-12-14",
+  "datePublished": "2026-12-14"
 }
 
   </script><script>
